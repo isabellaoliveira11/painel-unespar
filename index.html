@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle - Agentes</title>
+    <style>
+        /* Variáveis de Cor para os Temas */
+        :root {
+            --bg-principal: #f8f9fa;
+            --bg-card: #ffffff;
+            --texto-principal: #212529;
+            --texto-secundario: #6c757d;
+            --borda: #dee2e6;
+            --cor-alerta: #dc3545;
+            --cor-botao: #495057;
+            --cor-botao-hover: #343a40;
+        }
+
+        [data-theme="dark"] {
+            --bg-principal: #121212;
+            --bg-card: #1e1e1e;
+            --texto-principal: #e0e0e0;
+            --texto-secundario: #a0a0a0;
+            --borda: #2d2d2d;
+            --cor-alerta: #ff6b6b;
+            --cor-botao: #3d3d3d;
+            --cor-botao-hover: #4d4d4d;
+        }
+
+        /* Estilos Globais Modernos e Clean */
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--borda);
+            color: var(--texto-principal);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        @media (min-width: 480px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .numero {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        .label {
+            font-size: 0.95rem;
+            color: var(--texto-secundario);
+            margin-bottom: 25px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .btn-reset {
+            background-color: var(--cor-botao);
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-reset:hover {
+            background-color: var(--cor-botao-hover);
+        }
+
+        .btn-reset:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Dashboard dos Agentes</h1>
+        <button class="theme-toggle" onclick="alternarTema()" id="btnTema">Modo Dark</button>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div>
+                <div class="numero" id="qtdInternet">0</div>
+                <div class="label">Dias seguidos com a internet funcionando perfeitamente</div>
+            </div>
+            <button class="btn-reset" onclick="zerar('Internet')">Caiu a Rede</button>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="numero" id="qtdTreta">0</div>
+                <div class="label">Dias em paz total sem nenhuma treta generalizada no grupo</div>
+            </div>
+            <button class="btn-reset" onclick="zerar('Treta')">Teve Treta</button>
+        </div>
+    </div>
+
+    <script>
+        // Carrega os dados salvos no navegador ao abrir a página
+        document.addEventListener("DOMContentLoaded", () => {
+            if(localStorage.getItem("diasInternet") === null) localStorage.setItem("diasInternet", "0");
+            if(localStorage.getItem("diasTreta") === null) localStorage.setItem("diasTreta", "0");
+            if(localStorage.getItem("tema") === null) localStorage.setItem("tema", "light");
+
+            atualizarTela();
+            aplicarTemaSalvo();
+        });
+
+        function atualizarTela() {
+            document.getElementById("qtdInternet").innerText = localStorage.getItem("diasInternet");
+            document.getElementById("qtdTreta").innerText = localStorage.getItem("diasTreta");
+        }
+
+        // Função que zera e salva na hora
+        function zerar(tipo) {
+            const elemento = document.getElementById(`qtd${tipo}`);
+            localStorage.setItem(`dias${tipo}`, "0");
+            elemento.innerText = "0";
+
+            // Efeito rápido de piscar em vermelho ao zerar
+            elemento.style.color = "var(--cor-alerta)";
+            setTimeout(() => {
+                elemento.style.color = "var(--texto-principal)";
+            }, 400);
+        }
+
+        // Sistema de troca de Temas (Clean / Dark)
+        function alternarTema() {
+            const temaAtual = document.documentElement.getAttribute("data-theme");
+            if
