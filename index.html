@@ -3,39 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Controle - Agentes</title>
+    <title>Painel dos Agentes</title>
     <style>
-        /* Variáveis de Cor para os Temas */
         :root {
-            --bg-principal: #f8f9fa;
+            --bg-principal: #f4f5f6;
             --bg-card: #ffffff;
-            --texto-principal: #212529;
-            --texto-secundario: #6c757d;
-            --borda: #dee2e6;
-            --cor-alerta: #dc3545;
-            --cor-botao: #495057;
-            --cor-botao-hover: #343a40;
+            --texto-principal: #1a1a1a;
+            --texto-secundario: #666666;
+            --borda: #e1e1e1;
+            --cor-alerta: #df2020;
+            --cor-botao: #222222;
+            --cor-botao-hover: #444444;
         }
 
         [data-theme="dark"] {
-            --bg-principal: #121212;
-            --bg-card: #1e1e1e;
-            --texto-principal: #e0e0e0;
-            --texto-secundario: #a0a0a0;
-            --borda: #2d2d2d;
-            --cor-alerta: #ff6b6b;
-            --cor-botao: #3d3d3d;
-            --cor-botao-hover: #4d4d4d;
+            --bg-principal: #0f0f11;
+            --bg-card: #16161a;
+            --texto-principal: #f0f0f0;
+            --texto-secundario: #a0a0a5;
+            --borda: #2a2a2e;
+            --cor-alerta: #ff4d4d;
+            --cor-botao: #2a2a2e;
+            --cor-botao-hover: #3a3a3e;
         }
 
-        /* Estilos Globais Modernos e Clean */
         * {
             box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-principal);
             color: var(--texto-principal);
             display: flex;
@@ -43,7 +43,6 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            margin: 0;
             padding: 20px;
         }
 
@@ -57,10 +56,8 @@
         }
 
         h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin: 0;
-            letter-spacing: -0.5px;
+            font-size: 1.4rem;
+            font-weight: 700;
         }
 
         .theme-toggle {
@@ -71,7 +68,7 @@
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .grid {
@@ -91,55 +88,68 @@
         .card {
             background-color: var(--bg-card);
             border: 1px solid var(--borda);
-            border-radius: 12px;
+            border-radius: 16px;
             padding: 30px 20px;
             text-align: center;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
         }
 
         .numero {
-            font-size: 4.5rem;
-            font-weight: 700;
+            font-size: 5rem;
+            font-weight: 800;
             line-height: 1;
             margin-bottom: 10px;
             letter-spacing: -2px;
         }
 
         .label {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--texto-secundario);
             margin-bottom: 25px;
-            font-weight: 400;
             line-height: 1.4;
         }
 
-        .btn-reset {
-            background-color: var(--cor-botao);
-            color: #ffffff;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            width: 100%;
+        .botoes {
+            display: flex;
+            gap: 10px;
         }
 
-        .btn-reset:hover {
+        .btn {
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .btn-reset {
+            background-color: var(--cor-alerta);
+            color: white;
+        }
+
+        .btn-add {
+            background-color: var(--cor-botao);
+            color: white;
+        }
+
+        .btn-add:hover {
             background-color: var(--cor-botao-hover);
         }
 
-        .btn-reset:active {
-            transform: scale(0.98);
+        .btn:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h1>Dashboard dos Agentes</h1>
+        <h1>Status dos Agentes</h1>
         <button class="theme-toggle" onclick="alternarTema()" id="btnTema">Modo Dark</button>
     </div>
 
@@ -147,50 +157,89 @@
         <div class="card">
             <div>
                 <div class="numero" id="qtdInternet">0</div>
-                <div class="label">Dias seguidos com a internet funcionando perfeitamente</div>
+                <div class="label">Dias com a internet funcionando</div>
             </div>
-            <button class="btn-reset" onclick="zerar('Internet')">Caiu a Rede</button>
+            <div class="botoes">
+                <button class="btn btn-add" onclick="alterarDias('Internet', 1)">+1 Dia</button>
+                <button class="btn btn-reset" onclick="zerar('Internet')">Caiu</button>
+            </div>
         </div>
 
         <div class="card">
             <div>
                 <div class="numero" id="qtdTreta">0</div>
-                <div class="label">Dias em paz total sem nenhuma treta generalizada no grupo</div>
+                <div class="label">Dias sem treta no grupo</div>
             </div>
-            <button class="btn-reset" onclick="zerar('Treta')">Teve Treta</button>
+            <div class="botoes">
+                <button class="btn btn-add" onclick="alterarDias('Treta', 1)">+1 Dia</button>
+                <button class="btn btn-reset" onclick="zerar('Treta')">Treta!</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Carrega os dados salvos no navegador ao abrir a página
-        document.addEventListener("DOMContentLoaded", () => {
-            if(localStorage.getItem("diasInternet") === null) localStorage.setItem("diasInternet", "0");
-            if(localStorage.getItem("diasTreta") === null) localStorage.setItem("diasTreta", "0");
-            if(localStorage.getItem("tema") === null) localStorage.setItem("tema", "light");
+        // Executa assim que a página carrega
+        window.onload = function() {
+            // Se não existir nada salvo, começa com 0
+            if (!localStorage.getItem("diasInternet")) localStorage.setItem("diasInternet", "0");
+            if (!localStorage.getItem("diasTreta")) localStorage.setItem("diasTreta", "0");
+            if (!localStorage.getItem("tema")) localStorage.setItem("tema", "light");
 
             atualizarTela();
             aplicarTemaSalvo();
-        });
+        };
 
+        // Atualiza os números que aparecem na tela
         function atualizarTela() {
             document.getElementById("qtdInternet").innerText = localStorage.getItem("diasInternet");
             document.getElementById("qtdTreta").innerText = localStorage.getItem("diasTreta");
         }
 
-        // Função que zera e salva na hora
-        function zerar(tipo) {
-            const elemento = document.getElementById(`qtd${tipo}`);
-            localStorage.setItem(`dias${tipo}`, "0");
-            elemento.innerText = "0";
+        // Função para somar dias (+1)
+        function alterarDias(tipo, valor) {
+            let atual = parseInt(localStorage.getItem(`dias${tipo}`)) || 0;
+            let novoValor = atual + valor;
+            if (novoValor < 0) novoValor = 0; // Impede números negativos
+            
+            localStorage.setItem(`dias${tipo}`, novoValor.toString());
+            atualizarTela();
+        }
 
-            // Efeito rápido de piscar em vermelho ao zerar
+        // Função para zerar o contador
+        function zerar(tipo) {
+            localStorage.setItem(`dias${tipo}`, "0");
+            atualizarTela();
+
+            // Pisca o número em vermelho para dar efeito de erro
+            const elemento = document.getElementById(`qtd${tipo}`);
             elemento.style.color = "var(--cor-alerta)";
             setTimeout(() => {
                 elemento.style.color = "var(--texto-principal)";
-            }, 400);
+            }, 500);
         }
 
-        // Sistema de troca de Temas (Clean / Dark)
+        // Troca o visual entre Clean e Dark
         function alternarTema() {
             const temaAtual = document.documentElement.getAttribute("data-theme");
-            if
+            if (temaAtual === "dark") {
+                document.documentElement.removeAttribute("data-theme");
+                localStorage.setItem("tema", "light");
+                document.getElementById("btnTema").innerText = "Modo Dark";
+            } else {
+                document.documentElement.setAttribute("data-theme", "dark");
+                localStorage.setItem("tema", "dark");
+                document.getElementById("btnTema").innerText = "Modo Clean";
+            }
+        }
+
+        function aplicarTemaSalvo() {
+            const temaSalvo = localStorage.getItem("tema");
+            if (temaSalvo === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+                document.getElementById("btnTema").innerText = "Modo Clean";
+            }
+        }
+    </script>
+
+</body>
+</html>
